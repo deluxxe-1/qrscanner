@@ -1,0 +1,17 @@
+{
+  "name": "qrscanner",
+  "version": "1.0.0",
+  "description": "Escaner QR de escritorio para abrir enlaces y copiar credenciales rapidamente.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "electron": "^43.4.1",
+    "qr-scanner": "^1.4.2",
+    "qrcode": "^1.5.4"
+  }
+}

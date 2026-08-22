@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QR Scanner</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <h1>QR Scanner</h1>
+        <div class="top-actions">
+          <nav class="view-switcher" aria-label="Cambiar vista">
+            <button id="scanTabButton" class="tab-button is-active" type="button">Escanear QR</button>
+            <button id="imageTabButton" class="tab-button" type="button">Escanear imagen</button>
+            <button id="generateTabButton" class="tab-button" type="button">Generar QR</button>
+          </nav>
+          <button id="themeToggle" class="button button-muted theme-toggle" type="button">Modo oscuro</button>
+        </div>
+      </header>
+
+      <div class="status-bar" id="permissionStatus">Listo.</div>
+
+      <div class="views-stage">
+        <section id="scanView" class="view-panel">
+          <div class="scan-layout">
+            <article class="panel-card">
+              <div class="viewer-topbar">
+                <label class="field">
+                  <span>Cámara</span>
+                  <select id="cameraSelect"></select>
+                </label>
+
+                <div class="actions-inline">
+                  <button id="startButton" class="button button-primary">Iniciar</button>
+                  <button id="stopButton" class="button button-muted">Detener</button>
+                </div>
+              </div>
+
+              <div class="viewer-frame">
+                <video id="qrVideo"></video>
+                <div id="overlay" class="overlay"></div>
+              </div>
+
+              <div class="secondary-actions">
+                <button id="quickImageButton" class="button button-ghost" type="button">Escanear imagen</button>
+                <p id="scanHint" class="hint">Cámara lista.</p>
+              </div>
+            </article>
+
+            <aside class="panel-card result-panel">
+              <div class="result-header">
+                <span id="resultType" class="badge">Sin lectura</span>
+              </div>
+
+              <pre id="resultText" class="result-content">Aún no se ha detectado ningún código.</pre>
+
+              <div id="wifiCard" class="wifi-card hidden">
+                <div class="wifi-row">
+                  <span>Red</span>
+                  <strong id="wifiSsid">-</strong>
+                </div>
+                <div class="wifi-row">
+                  <span>Seguridad</span>
+                  <strong id="wifiSecurity">-</strong>
+                </div>
+                <div class="wifi-row">
+                  <span>Contraseña</span>
+                  <strong id="wifiPassword">-</strong>
+                </div>
+              </div>
+
+              <div class="result-actions">
+                <button id="copyButton" class="button button-primary">Copiar</button>
+                <button id="connectWifiButton" class="button button-primary hidden">Conectar Wi‑Fi</button>
+                <button id="copyPasswordButton" class="button button-muted hidden">Copiar clave</button>
+                <button id="openButton" class="button button-muted hidden">Abrir web</button>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section id="imageView" class="view-panel hidden">
+          <div class="scan-layout">
+            <article class="panel-card image-tool-card">
+              <div id="imageDropzone" class="dropzone" tabindex="0">
+                <input id="imageInput" type="file" accept="image/*" class="hidden-input" />
+                <p class="dropzone-title">Arrastra una imagen o pulsa aquí</p>
+              </div>
+
+              <div class="tool-actions">
+                <button id="pickImageButton" class="button button-muted" type="button">Seleccionar imagen</button>
+              </div>
+
+              <div class="image-preview-card">
+                <img id="imagePreview" class="image-preview hidden" alt="Vista previa de la imagen seleccionada" />
+                <p id="imagePreviewPlaceholder" class="empty-state">Sin imagen.</p>
+              </div>
+            </article>
+
+            <aside class="panel-card result-panel">
+              <div class="result-header">
+                <span id="imageResultType" class="badge">Sin lectura</span>
+              </div>
+
+              <pre id="imageResultText" class="result-content">Aún no se ha detectado ningún código.</pre>
+
+              <div id="imageWifiCard" class="wifi-card hidden">
+                <div class="wifi-row">
+                  <span>Red</span>
+                  <strong id="imageWifiSsid">-</strong>
+                </div>
+                <div class="wifi-row">
+                  <span>Seguridad</span>
+                  <strong id="imageWifiSecurity">-</strong>
+                </div>
+                <div class="wifi-row">
+                  <span>Contraseña</span>
+                  <strong id="imageWifiPassword">-</strong>
+                </div>
+              </div>
+
+              <div class="result-actions">
+                <button id="imageCopyButton" class="button button-primary">Copiar</button>
+                <button id="imageConnectWifiButton" class="button button-primary hidden">Conectar Wi‑Fi</button>
+                <button id="imageCopyPasswordButton" class="button button-muted hidden">Copiar clave</button>
+                <button id="imageOpenButton" class="button button-muted hidden">Abrir web</button>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section id="generateView" class="view-panel hidden">
+          <div class="generate-layout">
+            <article class="panel-card">
+              <label class="field">
+                <span>Link o texto</span>
+                <textarea
+                  id="qrTextInput"
+                  class="text-area"
+                  placeholder="https://tuweb.com"
+                ></textarea>
+              </label>
+
+              <div class="tool-actions">
+                <button id="generateQrButton" class="button button-primary" type="button">Generar</button>
+                <button id="downloadQrButton" class="button button-muted" type="button">Descargar PNG</button>
+              </div>
+            </article>
+
+            <article class="panel-card qr-output-card">
+              <div class="qr-preview-card">
+                <img id="generatedQrImage" class="generated-qr-image hidden" alt="QR generado" />
+                <p id="generatedQrPlaceholder" class="empty-state">Sin QR.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script type="module" src="./renderer.js"></script>
+  </body>
+</html>
